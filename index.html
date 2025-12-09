@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FIA Volunteer Portfolio - Saidmukhammad Isokov</title>
+    <meta name="theme-color" content="#000000" />
+    <!-- Favicon (replace with your icon file) -->
+    <link rel="icon" type="image/png" href="img/fia-icon.png" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root{
+            --fia-red: #E10600;
+            --fia-black: #000000;
+            --fia-white: #FFFFFF;
+            --fia-gray: #333333;
+            --light-gray: #F5F5F5;
+            --border-gray: #E0E0E0;
+            --max-width: 1200px;
+        }
+
+        body{
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--fia-gray);
+            background: var(--fia-white);
+            -webkit-font-smoothing:antialiased;
+        }
+
+        /* Language Switcher */
+        .lang-switcher{
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 8px;
+            background: var(--fia-white);
+            padding: 6px;
+            border-radius: 28px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        .lang-btn{
+            background: none;
+            border: none;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--fia-gray);
+            border-radius: 18px;
+            transition: background .18s, color .18s, transform .12s;
+        }
+
+        .lang-btn:focus { outline: 3px solid rgba(225,6,0,0.15); }
+        .lang-btn.active { background: var(--fia-red); color: var(--fia-white); transform: translateY(-1px); }
+
+        /* Header */
+        header{
+            background: linear-gradient(135deg, var(--fia-black) 0%, var(--fia-gray) 100%);
+            color: var(--fia-white);
+            padding: 70px 20px 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-content{
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:24px;
+        }
+
+        /* Profile photo wrapper */
+        .profile-photo{
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 5px solid var(--fia-red);
+            background: var(--light-gray);
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        /* actual img inside wrapper */
+        .profile-photo__img{
+            width:100%;
+            height:100%;
+            object-fit:cover;
+            display:block;
+            border-radius:50%;
+        }
+
+        h1{ font-size:2.2rem; color: var(--fia-white); }
+        .subtitle{ font-size:1rem; color: var(--fia-red); font-weight:600; margin-top:6px; }
+
+        .download-cv{
+            background: var(--fia-red);
+            color: var(--fia-white);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size:1rem;
+            font-weight:700;
+            cursor:pointer;
+            text-decoration:none;
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+            margin-top:6px;
+        }
+
+        .download-cv:focus { outline: 3px solid rgba(255,255,255,0.12); }
+
+        .container{
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        section { margin-bottom: 56px; opacity:0; transform: translateY(12px); }
+
+        h2{
+            color: var(--fia-black);
+            font-size:1.6rem;
+            margin-bottom:18px;
+            padding-bottom:8px;
+            border-bottom: 3px solid var(--fia-red);
+            display:inline-block;
+        }
+
+        h3{ color: var(--fia-red); margin-bottom:8px; font-size:1.1rem; }
+
+        .period{ color: var(--fia-gray); font-style:italic; margin-bottom:12px; }
+
+        /* Contact grid */
+        .contact-grid{
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+            gap:14px;
+            margin-top:12px;
+        }
+
+        .contact-item{
+            background: var(--light-gray);
+            padding:14px;
+            border-radius:10px;
+            border-left:4px solid var(--fia-red);
+            word-break:break-word;
+        }
+
+        .contact-item a { color: inherit; text-decoration: none; }
+        .contact-item strong{ color: var(--fia-red); }
+
+        .about-text{ font-size:1.05rem; color:var(--fia-gray); line-height:1.7; margin-bottom:12px; }
+
+        .experience-card{
+            background: var(--light-gray);
+            padding:20px;
+            border-radius:10px;
+            border-left:5px solid var(--fia-red);
+            margin-bottom:10px;
+        }
+
+        .experience-card ul{ margin-left:18px; margin-top:10px; }
+        .experience-card li{ margin-bottom:8px; }
+
+        .skills-grid{
+            display:grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+            gap:18px;
+            margin-top:18px;
+        }
+
+        .skill-category{
+            background: var(--light-gray);
+            padding:16px;
+            border-radius:10px;
+            border-top:4px solid var(--fia-red);
+        }
+
+        .skill-category h4{ color: var(--fia-black); margin-bottom:10px; }
+
+        .skill-category ul{ list-style:none; padding-left:0; }
+
+        /* Carousel */
+        .carousel-container{
+            position:relative;
+            max-width:100%;
+            margin:18px auto;
+            overflow:hidden;
+            border-radius:10px;
+            box-shadow: 0 6px 26px rgba(0,0,0,0.08);
+            background: #fff;
+        }
+
+        .carousel-track{
+            display:flex;
+            transition: transform .5s ease;
+            will-change: transform;
+        }
+
+        .carousel-slide{
+            min-width:100%;
+            height: 480px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background: var(--light-gray);
+        }
+
+        .carousel-slide img{ width:100%; height:100%; object-fit:contain; display:block; }
+
+        .carousel-btn{
+            position:absolute;
+            top:50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.45);
+            color: var(--fia-white);
+            border: none;
+            padding: 12px 14px;
+            cursor:pointer;
+            font-size:1.6rem;
+            z-index:10;
+            border-radius:8px;
+        }
+
+        .carousel-btn:focus { outline:3px solid rgba(225,6,0,0.18); }
+        .carousel-btn.prev{ left:12px; }
+        .carousel-btn.next{ right:12px; }
+        .carousel-btn:hover{ background: var(--fia-red); }
+
+        .carousel-indicators{ text-align:center; padding:12px 0; }
+        .indicator{
+            display:inline-block;
+            width:12px;
+            height:12px;
+            background: var(--border-gray);
+            border-radius:50%;
+            margin:0 6px;
+            cursor:pointer;
+            transition: all .25s;
+        }
+        .indicator.active{ background:var(--fia-red); width:28px; border-radius:6px; }
+
+        /* Motivation box */
+        .motivation-box{
+            background: linear-gradient(135deg, var(--fia-red) 0%, #C10500 100%);
+            color: var(--fia-white);
+            padding:26px;
+            border-radius:10px;
+            font-size:1.05rem;
+            line-height:1.7;
+        }
+
+        /* Footer */
+        footer{
+            background: var(--fia-black);
+            color: var(--fia-white);
+            text-align:center;
+            padding:36px 20px;
+        }
+
+        .social-links{
+            margin-top:18px;
+            display:flex;
+            justify-content:center;
+            gap:12px;
+            flex-wrap:wrap;
+        }
+        .social-links a{
+            color:var(--fia-white);
+            text-decoration:none;
+            padding:8px 14px;
+            background: var(--fia-gray);
+            border-radius:22px;
+            display:inline-block;
+        }
+        .social-links a:focus { outline:3px solid rgba(255,255,255,0.12); }
+        .social-links a:hover{ background: var(--fia-red); }
+
+        /* Responsive */
+        @media (max-width: 768px){
+            h1{ font-size:1.8rem; }
+            h2{ font-size:1.2rem; }
+            .carousel-slide{ height: 300px; }
+            .profile-photo{ width:150px; height:150px; }
+        }
+
+        /* Fade-in animation for sections */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Respect reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .carousel-track { transition: none !important; }
+            * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="lang-switcher" role="tablist" aria-label="Language switcher">
+        <button class="lang-btn active" onclick="switchLang('en', this)" aria-pressed="true">EN</button>
+        <button class="lang-btn" onclick="switchLang('ru', this)" aria-pressed="false">RU</button>
+    </div>
+
+    <!-- ENGLISH VERSION -->
+    <div class="lang-content active" id="en" role="region" aria-labelledby="lang-en">
+        <header>
+            <div class="header-content">
+                <!-- Profile photo wrapper -->
+                <div class="profile-photo" aria-hidden="false">
+                    <!-- replace src with your portrait -->
+                    <img loading="lazy" src="img/studio_close-up_portrait_of_a_stylish_man_in_elegant_white_tuxedoblack_buttons_and_black_bow_and_sho_a95c9f64-0639-4700-822e-b6eac49ac062.png"
+                         alt="Portrait of Saidmukhammad Isokov" class="profile-photo__img">
+                </div>
+
+                <div>
+                    <h1>Saidmukhammad Isokov</h1>
+                    <p class="subtitle">FIA Volunteer Candidate | Event Organizer | Web Developer</p>
+                    <!-- Download CV (ensure file exists at this path) -->
+                    <a href="assets/Isakov'sCV-en.pdf" download class="download-cv" aria-label="Download English CV">📄 Download CV</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="container" id="main-content">
+            <!-- Contact -->
+            <section id="contact" tabindex="-1">
+                <h2>Contact Information</h2>
+                <div class="contact-grid">
+                    <div class="contact-item"><strong>Email:</strong> <a href="mailto:si613741@gmail.com">si613741@gmail.com</a></div>
+                    <div class="contact-item"><strong>Phone:</strong> <a href="tel:+998907886846">+998 90 788 68 46</a></div>
+                    <div class="contact-item"><strong>Instagram:</strong> <a href="https://www.instagram.com/said_isakovv" target="_blank" rel="noopener noreferrer">@said_isakovv</a></div>
+                    <div class="contact-item"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/said-isakov" target="_blank" rel="noopener noreferrer">linkedin.com/in/said-isakov</a></div>
+                    <div class="contact-item"><strong>Telegram:</strong> <a href="https://t.me/hesoyam211006" target="_blank" rel="noopener noreferrer">@hesoyam211006</a></div>
+                </div>
+            </section>
+
+            <!-- About -->
+            <section id="about" tabindex="-1">
+                <h2>About Me</h2>
+                <p class="about-text">
+                    I am Saidmukhammad Isokov — an event organizer, web developer, and sports enthusiast from Tashkent. I work in the Students' Union of my university, where I organize large-scale projects between eight universities and manage communication, coordination, and logistics.
+                </p>
+                <p class="about-text">
+                    In addition to university-level events, I served as an organizer of <strong>FSMUN (Model United Nations)</strong> held at School No. 5, coordinating participants, preparing materials, and ensuring sessions ran smoothly. This strengthened my leadership, public communication, and event-management skills.
+                </p>
+                <p class="about-text">
+                    I also work with digital technologies: website development, AI tools, social media promotion, and automation. My goal is to contribute to FIA events in Tashkent and gain valuable international sports event experience.
+                </p>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" tabindex="-1">
+                <h2>Experience in Event Management</h2>
+                <div class="experience-card" aria-labelledby="students-union">
+                    <h3 id="students-union">Students' Union Organizer</h3>
+                    <p class="period">TGEU | 2024–2025</p>
+                    <ul>
+                        <li>Organized inter-university projects involving 8 universities</li>
+                        <li>Coordinated teams, schedules and event logistics</li>
+                        <li>Communicated with participants, partners and departments</li>
+                        <li>Presented project concepts and solved operational challenges</li>
+                        <li>Ensured smooth execution of events in dynamic environments</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section id="skills" tabindex="-1">
+                <h2>Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Organizational & Interpersonal</h4>
+                        <ul>
+                            <li>Event coordination</li>
+                            <li>Team communication</li>
+                            <li>Problem-solving under pressure</li>
+                            <li>Task management</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Digital & Technical</h4>
+                        <ul>
+                            <li>Web development (Next.js, React)</li>
+                            <li>AI tools & automation</li>
+                            <li>Telegram/AI bot development</li>
+                            <li>Social media management</li>
+                            <li>Canva & presentation design</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category">
+                        <h4>General</h4>
+                        <ul>
+                            <li>Quick learning</li>
+                            <li>Responsibility & discipline</li>
+                            <li>Multitasking</li>
+                            <li>English communication skills</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Portfolio -->
+            <section id="portfolio" tabindex="-1">
+                <h2>Portfolio</h2>
+                <p>Check out my web development projects:</p>
+                <a href="https://github.com/Saidmukhammad" target="_blank" rel="noopener noreferrer" class="download-cv" style="background:var(--fia-black;">🔗 View GitHub Profile</a>
+
+                <h3 style="margin-top:24px;">Event Photos</h3>
+                <div class="carousel-container" id="carousel-en" aria-roledescription="carousel" aria-label="Event photos">
+                    <div class="carousel-track" data-track>
+                        <div class="carousel-slide"><img loading="lazy" src="img/1.JPG" alt="Event photo 1"></div>
+                        <div class="carousel-slide"><img loading="lazy" src="img/2.jpg" alt="Event photo 2"></div>
+                        <div class="carousel-slide"><img loading="lazy" src="img/3.jpg" alt="Event photo 3"></div>
+                        <div class="carousel-slide"><img loading="lazy" src="img/4.JPG" alt="Event photo 4"></div>
+                    </div>
+
+                    <button class="carousel-btn prev" data-prev aria-label="Previous slide">‹</button>
+                    <button class="carousel-btn next" data-next aria-label="Next slide">›</button>
+                    <div class="carousel-indicators" data-indicators></div>
+                </div>
+            </section>
+
+            <!-- Motivation -->
+            <section id="motivation" tabindex="-1">
+                <h2>Motivation for Volunteering at FIA</h2>
+                <div class="motivation-box">
+                    <p>
+                        Volunteering at FIA events is an opportunity to be part of an international sports initiative and contribute to high-quality event organization in Uzbekistan. I aim to develop my skills in sports management, teamwork, and real-time decision-making while supporting a global motorsport community.
+                    </p>
+                    <p style="margin-top:14px;">I am disciplined, motivated, and ready to work in a dynamic, fast-paced environment.</p>
+                </div>
+            </section>
+
+            <!-- Additional Info -->
+            <section id="additional" tabindex="-1">
+                <h2>Additional Information</h2>
+                <ul style="font-size:1.05rem; line-height:1.8;">
+                    <li>✓ Available for the full event schedule</li>
+                    <li>✓ Open to any volunteer role (logistics, registration, media, guest support, coordination)</li>
+                    <li>✓ Strong interest in motorsport and sports event operations</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer>
+            <h3>Contact Me</h3>
+            <div class="social-links" role="navigation" aria-label="Social links">
+                <a href="mailto:si613741@gmail.com">📧 Email</a>
+                <a href="https://www.instagram.com/said_isakovv/" target="_blank" rel="noopener noreferrer">📱 Instagram</a>
+                <a href="https://www.linkedin.com/in/said-isakov" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+                <a href="https://t.me/hesoyam211006" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
+            </div>
+            <p style="margin-top:18px; opacity:0.75;">© 2025 Saidmukhammad Isokov | FIA Volunteer Portfolio</p>
+        </footer>
+    </div>
+
+    <!-- RUSSIAN VERSION -->
+    <div class="lang-content" id="ru" role="region" aria-labelledby="lang-ru" hidden>
+        <header>
+            <div class="header-content">
+                <div class="profile-photo">
+                    <img loading="lazy" src="img/studio_close-up_portrait_of_a_stylish_man_in_elegant_white_tuxedoblack_buttons_and_black_bow_and_sho_a95c9f64-0639-4700-822e-b6eac49ac062.png"
+                         alt="Портрет Саидмухаммада Исокова" class="profile-photo__img">
+                </div>
+                <div>
+                    <h1>Саидмухаммад Исоков</h1>
+                    <p class="subtitle">Кандидат в волонтеры FIA | Организатор мероприятий | Веб-разработчик</p>
+                    <a href="assets/Isakov'sCV-en.pdf" download class="download-cv">📄 Скачать резюме</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="container">
+            <section id="contact-ru">
+                <h2>Контактная информация</h2>
+                <div class="contact-grid">
+                    <div class="contact-item"><strong>Email:</strong> <a href="mailto:si613741@gmail.com">si613741@gmail.com</a></div>
+                    <div class="contact-item"><strong>Телефон:</strong> <a href="tel:+998907886846">+998 90 788 68 46</a></div>
+                    <div class="contact-item"><strong>Instagram:</strong> <a href="https://www.instagram.com/said_isakovv" target="_blank" rel="noopener noreferrer">@said_isakovv</a></div>
+                    <div class="contact-item"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/said-isakov" target="_blank" rel="noopener noreferrer">linkedin.com/in/said-isakov</a></div>
+                    <div class="contact-item"><strong>Telegram:</strong> <a href="https://t.me/hesoyam211006" target="_blank" rel="noopener noreferrer">@hesoyam211006</a></div>
+                </div>
+            </section>
+
+            <section id="about-ru">
+                <h2>О себе</h2>
+                <p class="about-text">Я — Саидмухаммад Исоков, организатор мероприятий, веб-разработчик и энтузиаст спорта из Ташкента. Работаю в Студенческом союзе университета, где организую крупномасштабные проекты между восемью университетами и управляю коммуникацией, координацией и логистикой.</p>
+                <p class="about-text">Также работаю с цифровыми технологиями: разработка сайтов, AI-инструменты, продвижение в соцсетях и автоматизация. Моя цель — внести вклад в мероприятия FIA в Ташкенте и получить ценный опыт работы на международных спортивных событиях.</p>
+            </section>
+
+            <section id="experience-ru">
+                <h2>Опыт в организации мероприятий</h2>
+                <div class="experience-card">
+                    <h3>Организатор Студенческого союза</h3>
+                    <p class="period">ТГЭУ | 2024–2025</p>
+                    <ul>
+                        <li>Организовал межуниверситетские проекты с участием 8 университетов</li>
+                        <li>Координировал команды, расписания и логистику мероприятий</li>
+                        <li>Взаимодействовал с участниками, партнёрами и отделами</li>
+                        <li>Презентовал концепции проектов и решал оперативные задачи</li>
+                        <li>Обеспечивал гладкое проведение мероприятий в динамичной среде</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="portfolio-ru">
+                <h2>Портфолио</h2>
+                <p>Посмотрите мои проекты по веб-разработке:</p>
+                <a href="https://github.com/Saidmukhammad" target="_blank" rel="noopener noreferrer" class="download-cv" style="background:var(--fia-black);">🔗 Перейти на GitHub</a>
+
+                <h3 style="margin-top:24px;">Фото с мероприятий</h3>
+                <div class="carousel-container" id="carousel-ru" aria-roledescription="carousel" aria-label="Фото с мероприятий">
+                    <div class="carousel-track" data-track>
+                        <div class="carousel-slide"><img loading="lazy" src="img/1.JPG" alt="Фото мероприятия 1"></div>
+                        <div class="carousel-slide"><img loading="lazy" src="img/2.jpg" alt="Фото мероприятия 2"></div>
+                        <div class="carousel-slide"><img loading="lazy" src="img/3.jpg" alt="Фото мероприятия 3"></div>
+                        <div class="carousel-slide"><img loading="lazy" src="img/4.JPG" alt="Фото мероприятия 4"></div>
+                    </div>
+                    <button class="carousel-btn prev" data-prev aria-label="Предыдущий слайд">‹</button>
+                    <button class="carousel-btn next" data-next aria-label="Следующий слайд">›</button>
+                    <div class="carousel-indicators" data-indicators></div>
+                </div>
+            </section>
+
+            <section id="motivation-ru">
+                <h2>Мотивация для волонтёрства в FIA</h2>
+                <div class="motivation-box">
+                    <p>Волонтёрство на мероприятиях FIA — это возможность стать частью международной спортивной инициативы и внести вклад в организацию мероприятий высокого уровня в Узбекистане. Я стремлюсь развивать навыки в спортивном менеджменте, командной работе и принятии решений в режиме реального времени.</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <h3>Связаться со мной</h3>
+            <div class="social-links">
+                <a href="mailto:si613741@gmail.com">📧 Email</a>
+                <a href="https://www.instagram.com/said_isakovv/" target="_blank" rel="noopener noreferrer">📱 Instagram</a>
+                <a href="https://www.linkedin.com/in/said-isakov" target="_blank" rel="noopener noreferrer">💼 LinkedIn</a>
+                <a href="https://t.me/hesoyam211006" target="_blank" rel="noopener noreferrer">✈️ Telegram</a>
+            </div>
+            <p style="margin-top:18px; opacity:0.75;">© 2025 Саидмухаммад Исоков | Портфолио волонтёра FIA</p>
+        </footer>
+    </div>
+
+    <script>
+        /* ========= Language switcher ========= */
+        function switchLang(lang, btnEl) {
+            // hide all
+            document.querySelectorAll('.lang-content').forEach(c => {
+                c.classList.remove('active');
+                c.hidden = true;
+            });
+            // show selected
+            const selected = document.getElementById(lang);
+            if (selected) {
+                selected.classList.add('active');
+                selected.hidden = false;
+                // focus main content for accessibility
+                const main = selected.querySelector('main, #main-content');
+                if (main) main.focus();
+            }
+
+            // update buttons
+            document.querySelectorAll('.lang-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed','false');
+            });
+            if (btnEl) {
+                btnEl.classList.add('active');
+                btnEl.setAttribute('aria-pressed','true');
+            }
+        }
+
+        /* ========= Fade-in sections ========= */
+        (function applyFadeIn(){
+            const sections = document.querySelectorAll('section');
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced) {
+                sections.forEach(s => { s.style.opacity = 1; s.style.transform = 'none'; });
+                return;
+            }
+            // animate with small delay
+            sections.forEach((sec, idx) => {
+                sec.style.animation = `fadeIn 600ms ease ${idx * 70}ms both`;
+            });
+        })();
+
+        /* ========= Accessible, feature-rich Carousel component ========= */
+        function createCarousel(rootId, options = {}) {
+            const root = document.getElementById(rootId);
+            if (!root) return null;
+
+            const track = root.querySelector('[data-track]');
+            const slides = Array.from(track.querySelectorAll('.carousel-slide'));
+            const prevBtn = root.querySelector('[data-prev]');
+            const nextBtn = root.querySelector('[data-next]');
+            const indicatorsContainer = root.querySelector('[data-indicators]');
+            const total = slides.length;
+            let current = 0;
+            let autoplayTimer = null;
+            const interval = options.interval || 5000;
+            const pauseOnHover = options.pauseOnHover !== false; // default true
+
+            // build indicators
+            function buildIndicators(){
+                if(!indicatorsContainer) return;
+                indicatorsContainer.innerHTML = '';
+                for (let i=0;i<total;i++){
+                    const ind = document.createElement('button');
+                    ind.className = 'indicator';
+                    ind.type = 'button';
+                    ind.setAttribute('aria-label', `Go to slide ${i+1}`);
+                    ind.addEventListener('click', () => { goTo(i); });
+                    indicatorsContainer.appendChild(ind);
+                }
+                updateIndicators();
+            }
+
+            function updateIndicators(){
+                if (!indicatorsContainer) return;
+                [...indicatorsContainer.children].forEach((el, idx) => {
+                    el.classList.toggle('active', idx === current);
+                });
+            }
+
+            function updateTrack(){
+                track.style.transform = `translateX(-${current * 100}%)`;
+                updateIndicators();
+            }
+
+            function prev(){ current = (current - 1 + total) % total; updateTrack(); }
+            function next(){ current = (current + 1) % total; updateTrack(); }
+            function goTo(i){ current = (i + total) % total; updateTrack(); }
+
+            // keyboard controls
+            root.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') { prev(); e.preventDefault(); }
+                if (e.key === 'ArrowRight') { next(); e.preventDefault(); }
+            });
+
+            // attach buttons
+            if (prevBtn) prevBtn.addEventListener('click', prev);
+            if (nextBtn) nextBtn.addEventListener('click', next);
+
+            // autoplay with pause on hover / focus
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function startAutoplay(){
+                if (prefersReduced) return;
+                stopAutoplay();
+                autoplayTimer = setInterval(() => next(), interval);
+            }
+            function stopAutoplay(){ if (autoplayTimer){ clearInterval(autoplayTimer); autoplayTimer = null; } }
+
+            if (pauseOnHover) {
+                root.addEventListener('mouseenter', stopAutoplay);
+                root.addEventListener('mouseleave', startAutoplay);
+                root.addEventListener('focusin', stopAutoplay);
+                root.addEventListener('focusout', startAutoplay);
+            }
+
+            // make images lazy if not already
+            slides.forEach(s => {
+                const img = s.querySelector('img');
+                if (img && !img.hasAttribute('loading')) img.setAttribute('loading', 'lazy');
+            });
+
+            // initial
+            buildIndicators();
+            updateTrack();
+            // start autoplay if allowed
+            if (!prefersReduced) startAutoplay();
+
+            return { prev, next, goTo, startAutoplay, stopAutoplay };
+        }
+
+        // initialize both carousels
+        document.addEventListener('DOMContentLoaded', function(){
+            createCarousel('carousel-en', { interval: 5000, pauseOnHover: true });
+            createCarousel('carousel-ru', { interval: 5000, pauseOnHover: true });
+        });
+
+        /* ========= Improve keyboard focus visibility for interactive elements ========= */
+        (function focusStyle(){
+            document.addEventListener('keyup', function(e){
+                if (e.key === 'Tab') document.documentElement.classList.add('show-focus');
+            }, { once: true });
+        })();
+    </script>
+</body>
+</html>
